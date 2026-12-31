@@ -42,7 +42,7 @@
     --ink:#111;
     --paper:#fff;
     --rule:#d8d8d8;
-    --bust:clamp(210px,34vmin,470px);
+    --bust:clamp(170px,30vmin,420px);
   }
 
   *{box-sizing:border-box;}
@@ -59,26 +59,21 @@
   .page{
     position:relative;
     min-height:100svh;
-    padding:clamp(0.9rem,2.4vw,2rem);
+    padding:clamp(1.5rem,3.5vw,2.75rem);
     display:flex;
     flex-direction:column;
   }
 
-  .type-block{
-    position:relative;
-    flex:0 0 auto;
-  }
-
   .statement{
-    cursor:default;
     font-family:"PP Editorial New",Georgia,"Times New Roman",serif;
     font-weight:300;
     font-size:2rem;            /* replaced at runtime to fill the page */
     line-height:1.14;
     letter-spacing:-0.022em;
     margin:0;
-    flex:0 0 auto;             /* must size to content so it can be measured */
-    text-align:justify;        /* no ragged gaps at the line ends */
+    flex:0 0 auto;
+    cursor:default;
+    text-align:justify;
     text-justify:inter-word;
     hyphens:auto;
     -webkit-hyphens:auto;
@@ -88,6 +83,9 @@
   .statement em{font-style:italic;}
 
   .n{
+    hyphens:none;
+    -webkit-hyphens:none;
+    cursor:pointer;
     font-weight:300;
     font-style:italic;
     text-transform:uppercase;
@@ -112,7 +110,6 @@
     outline:none;
   }
 
-  /* the bust floats over the type block, centred on the type itself */
   .head-slot{
     position:absolute;
     left:50%;
@@ -121,7 +118,7 @@
     width:var(--bust);
     height:var(--bust);
     z-index:5;
-    pointer-events:none;   /* don't block the links underneath */
+    pointer-events:none;
   }
 
   .head-slot canvas{display:block;width:100%;height:100%;}
@@ -130,9 +127,9 @@
     flex:0 0 auto;
     margin-top:auto;
     padding-top:clamp(0.6rem,1.4vw,1.2rem);
-    font-size:clamp(0.78rem,1.05vw,0.95rem);
+    font-size:clamp(0.82rem,0.95vw,1rem);
     line-height:1.4;
-    letter-spacing:0.015em;
+    letter-spacing:0.02em;
     display:flex;
     flex-wrap:wrap;
     gap:0.3em 1.5em;
@@ -151,16 +148,19 @@
     outline:none;
   }
 
-  /* justification needs a wide measure; on a phone it just makes rivers */
+  /* phones: a small block of type, the bust alone in the space below */
   @media (max-width:700px){
-    .page{ padding:clamp(1.5rem,5.5vw,2.5rem); }
     .statement{
+      font-size:clamp(0.95rem,4vw,1.12rem) !important;
+      line-height:1.45;
+      letter-spacing:0;
       text-align:left;
       hyphens:none;
       -webkit-hyphens:none;
-      letter-spacing:-0.015em;
+      max-width:40em;
     }
-    .head-slot{ width:min(42vw,200px); height:min(42vw,200px); }
+    .n{ letter-spacing:0.03em; }
+    a.n{ text-decoration-thickness:0.045em; text-underline-offset:0.18em; }
   }
 
   @media (prefers-color-scheme: dark){
@@ -171,10 +171,8 @@
 <body>
   <main class="page">
 
-    <div class="type-block">
-      <h1 class="statement" id="statement">Hello, I’m Jake Buckley. I’m a designer. My practice spans editorial design, jewellery, sculpture, and writing and editing for print and digital publications. I am 2027 Guest Editor for <a class="n" href="https://current-obsession.com/" target="_blank" rel="noopener">Current Obsession</a>, Design Lead on <a class="n" href="https://quietmedia.metalabel.com/inauguraledition?variantId=2" target="_blank" rel="noopener">Quiet Media</a> Volumes 1 &amp; 2, Design Lead on <a class="n" href="https://postpostpost.com/" target="_blank" rel="noopener">Postpostpost</a> Volume 2, Tutor at the <a class="n" href="https://www.rca.ac.uk/" target="_blank" rel="noopener">Royal College of Art</a>, Head of Music at <a class="n" href="https://www.wk.com/" target="_blank" rel="noopener" data-mood="scowl">Wieden + Kennedy</a>, and Maker at <a class="n" href="https://www.instagram.com/leonardo_disaster/" target="_blank" rel="noopener">Leonardo Disaster</a>.</h1>
-      <div class="head-slot" id="head" aria-hidden="true"></div>
-    </div>
+    <h1 class="statement" id="statement">Hello, I’m Jake Buckley. I’m a designer. My practice spans editorial design, jewellery, sculpture, and writing and editing for print and digital publications. I am 2027 Guest Editor for <a class="n" href="https://current-obsession.com/" target="_blank" rel="noopener">Current Obsession</a>, Design Lead on <a class="n" href="https://quietmedia.metalabel.com/inauguraledition?variantId=2" target="_blank" rel="noopener">Quiet Media</a> Volumes 1 &amp; 2, Design Lead on <a class="n" href="https://postpostpost.com/" target="_blank" rel="noopener">Postpostpost</a> Volume 2, Tutor at the <a class="n" href="https://www.rca.ac.uk/" target="_blank" rel="noopener">Royal College of Art</a>, Head of Music at <a class="n" href="https://www.wk.com/" target="_blank" rel="noopener" data-mood="scowl">Wieden + Kennedy</a>, and Maker at <a class="n" href="https://www.instagram.com/leonardo_disaster/" target="_blank" rel="noopener">Leonardo Disaster</a>.</h1>
+    <div class="head-slot" id="head" aria-hidden="true"></div>
 
     <div class="contact">
       <a href="mailto:jakeebuckley@gmail.com">Email</a>
@@ -185,12 +183,12 @@
   </main>
 
 <script>
-// Grow the statement until it just fills the height available to it.
+// Desktop only: grow the statement until it fills the height available.
 (function(){
   var el = document.getElementById('statement');
-  if (!el) return;
   var page = document.querySelector('.page');
-  if (!page) return;
+  if (!el || !page) return;
+  var wide = matchMedia('(min-width: 701px)');
 
   function available(){
     var cs = getComputedStyle(page);
@@ -204,24 +202,22 @@
     return page.clientHeight - pad - below;
   }
 
-  function heightAt(px){
-    el.style.fontSize = px + 'px';
-    return el.getBoundingClientRect().height;   // flex:0 0 auto, so this is content height
-  }
-
   function fit(){
+    if (!wide.matches){ el.style.fontSize = ''; return; }
     var target = available();
     if (!(target > 0)) return;
     var lo = 12, hi = 420, best = lo;
     for (var i = 0; i < 18; i++){
       var mid = (lo + hi) / 2;
-      if (heightAt(mid) <= target){ best = mid; lo = mid; } else { hi = mid; }
+      el.style.fontSize = mid + 'px';
+      if (el.getBoundingClientRect().height <= target){ best = mid; lo = mid; } else { hi = mid; }
     }
     el.style.fontSize = best.toFixed(2) + 'px';
   }
 
   fit();
   addEventListener('resize', fit);
+  wide.addEventListener('change', fit);
   addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
