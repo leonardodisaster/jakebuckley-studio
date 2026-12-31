@@ -95,6 +95,8 @@
   }
 
   a.n{
+    hyphens:none;
+    -webkit-hyphens:none;
     cursor:pointer;
     color:inherit;
     text-decoration:underline;
@@ -147,6 +149,18 @@
   .contact a:focus-visible{
     box-shadow:inset 0 -0.07em 0 0 currentColor;
     outline:none;
+  }
+
+  /* justification needs a wide measure; on a phone it just makes rivers */
+  @media (max-width:700px){
+    .page{ padding:clamp(1.5rem,5.5vw,2.5rem); }
+    .statement{
+      text-align:left;
+      hyphens:none;
+      -webkit-hyphens:none;
+      letter-spacing:-0.015em;
+    }
+    .head-slot{ width:min(42vw,200px); height:min(42vw,200px); }
   }
 
   @media (prefers-color-scheme: dark){
